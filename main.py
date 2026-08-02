@@ -3,15 +3,21 @@ import typing
 from logger import log_state
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main() -> None:
     pygame.init()
     clock = pygame.time.Clock()
-    updatable, drawable = pygame.sprite.Group(), pygame.sprite.Group()
+    asteroids, updatable, drawable = pygame.sprite.Group(), pygame.sprite.Group(), pygame.sprite.Group()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))   
     dt = 0.0
     Player.containers = (updatable, drawable)
     player = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
+
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
+    astfield = AsteroidField()
 
     while True:
         log_state()
