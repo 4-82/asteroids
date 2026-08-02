@@ -1,6 +1,7 @@
 import pygame
+import sys
 import typing
-from logger import log_state
+from logger import log_state, log_event
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from player import Player
 from asteroid import Asteroid
@@ -29,6 +30,12 @@ def main() -> None:
         
         updatable.update(dt)
 
+        for ast in asteroids:
+            if ast.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+        
         for sprite in drawable:
             sprite.draw(screen)
 
